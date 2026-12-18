@@ -1,0 +1,7 @@
+namespace: request-counter-dev
+
+resources:
+  - namespace.yml
+  - postgres.yml
+  - migration.yml
+  - application.yml
