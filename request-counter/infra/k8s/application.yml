@@ -13,6 +13,24 @@ spec:
       labels:
         app: requests-counter
     spec:
+      serviceAccountName: migration-reader
+      # Only the migration check mounts Kubernetes API credentials.
+      volumes:
+        - name: migration-api
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - key: ca.crt
+                      path: ca.crt
+              - downwardAPI:
+                  items:
+                    - path: namespace
+                      fieldRef:
+                        fieldPath: metadata.namespace
       containers:
         - name: app
           image: request-counter:1.0

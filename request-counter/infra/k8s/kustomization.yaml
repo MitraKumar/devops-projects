@@ -4,6 +4,7 @@ resources:
   - namespace.yml
   - postgres.yml
   - migration.yml
+  - migration-reader.yaml
   - application.yml
 
 patches:
@@ -15,3 +16,8 @@ patches:
     target:
       kind: Job
       name: postgres-migrate
+  # Append after the shared PostgreSQL check.
+  - path: wait-for-migration.yaml
+    target:
+      kind: Deployment
+      name: requests-counter

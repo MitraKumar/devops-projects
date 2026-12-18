@@ -1,0 +1,15 @@
+- op: add
+  path: /spec/template/spec/initContainers/-
+  value:
+    name: wait-for-migration
+    image: registry.k8s.io/kubectl:v1.36.1
+    command: ["kubectl"]
+    args:
+      - wait
+      - --for=condition=complete
+      - job/postgres-migrate
+      - --timeout=300s
+    volumeMounts:
+      - name: migration-api
+        mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        readOnly: true
