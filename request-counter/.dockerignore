@@ -1,0 +1,7 @@
+.git
+.github
+bin/
+dist/
+*.env
+*.log
+*_test.go
