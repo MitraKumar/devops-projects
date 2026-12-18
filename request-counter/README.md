@@ -6,12 +6,12 @@ Each POST records one request in PostgreSQL. GET returns the total number of sto
 
 ```sh
 docker compose up -d --wait postgres
-go run ./cmd
+make migrate
+make run
 ```
 
 The server listens on port 8080 and uses the default Compose database settings.
-Set `DATABASE_URL` to override the connection string. Compose runs
-`migrations/01.sql` when it initializes a new database volume.
+Set `DATABASE_URL` to override the connection string.
 
 PostgreSQL is available on 127.0.0.1 port 5432. If you override `POSTGRES_PORT`, set `DATABASE_URL` to match.
 
@@ -26,7 +26,7 @@ No body is required. A successful insert returns HTTP 201 with the new row ID, s
 ## Read the count
 
 ```sh
-curl http://localhost:8080/requests/count
+curl http://localhost:8080/requests
 ```
 
 Returns HTTP 200 with the total, such as `{"count":1}`. Reading the count does not increment it.

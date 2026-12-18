@@ -1,4 +1,5 @@
+-- +goose Up
 CREATE TABLE IF NOT EXISTS counter (
     id BIGSERIAL PRIMARY KEY,
     time TIMESTAMPTZ NOT NULL DEFAULT NOW()
-)
+);
