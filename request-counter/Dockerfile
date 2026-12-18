@@ -20,16 +20,16 @@ ARG TARGETARCH
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
-    go build -trimpath -ldflags="-s -w" -o /out/app ./cmd/main.go
+    go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/main.go
 
 # ---- 2. Runtime stage ----
 FROM gcr.io/distroless/static-debian13:nonroot
 
-WORKDIR /app
+WORKDIR /out
 
-COPY --from=builder /out/app /app/app
+COPY --from=builder /out/server /out/server
 
 EXPOSE 8080
 
 # Exec (vector) form is required because distroless has no shell
-ENTRYPOINT ["/app/app"]
+ENTRYPOINT ["/out/server"]
