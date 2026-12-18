@@ -2,6 +2,9 @@
 This is a bunch of devops project that is used in my learning process.
 Each project is built as a capstone project to enhance the enrich my idea in to devops domain.
 
+# Notes & Docs
+
+- The learnings and guides are present in `./docs/guides`
 
 # Commit Rules
 
