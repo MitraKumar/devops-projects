@@ -5,6 +5,7 @@ Each project is built as a capstone project to enhance the enrich my idea in to 
 # Notes & Docs
 
 - The learnings and guides are present in `./docs/guides`
+- The docs should be small atomic about one concepts each with sample code snippet. Each guide should not be much longer only 1-2 paragraphs would be enough.
 
 # Commit Rules
 
