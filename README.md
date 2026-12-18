@@ -15,3 +15,4 @@ I use this repository to learn DevOps by building small services and working thr
 | Kubernetes infrastructure | [Service discovery](docs/guides/service-dns.md) · [Persistent storage](docs/guides/postgres-storage.md) · [Kustomize patches](docs/guides/kustomize-patches.md) |
 | Startup order | [Wait for PostgreSQL](docs/guides/postgres-init.md) · [Wait for migrations](docs/guides/migration-completion.md) |
 | Kubernetes permissions | [Job access with RBAC](docs/guides/migration-rbac.md) · [ServiceAccount tokens](docs/guides/service-account-token.md) |
+| GitHub Actions | [Build matrix](docs/guides/build-matrix.md) · [GHCR authentication](docs/guides/ghcr-login.md) · [Commit SHA tags](docs/guides/image-tags.md) |
