@@ -16,4 +16,5 @@ Each project is built as a capstone project to enhance the enrich my idea in to 
 
 - <bullet list with descriptions>
 ```
+- For the file changes inside `docs/` folder the project in the commit name should be `(docs)`
 - Don't add the Co-Author line.
