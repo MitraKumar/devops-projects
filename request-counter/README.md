@@ -15,6 +15,22 @@ Set `DATABASE_URL` to override the connection string.
 
 PostgreSQL is available on 127.0.0.1 port 5432. If you override `POSTGRES_PORT`, set `DATABASE_URL` to match.
 
+## Build Docker images
+
+Run `make images` to build both images used by the Kubernetes manifests.
+To build either target independently, run its command below.
+
+```sh
+docker build --target migrations -t request-counter-migrations:1.0 .
+docker build --target server -t request-counter:1.0 .
+```
+
+The default target is `server`. The migration image runs Goose once against
+`DATABASE_URL` and exits. Add numbered SQL files such as `002_add_index.sql`
+under `cmd/migrate/migrations/` and rebuild the migration image to embed them.
+For subsequent Kubernetes releases, use a fresh image tag and recreate the
+completed migration Job to run the new migrations.
+
 ## Record a request
 
 ```sh
