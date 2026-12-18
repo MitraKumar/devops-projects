@@ -7,7 +7,7 @@ spec:
     metadata: {}
     spec:
       containers:
-      - image: request-counter-migrations:1.0
+      - image: ghcr.io/mitrakumar/request-counter-migrations:ac7206c38c693ff534b828b32b7226cafeea90f6
         name: postgres-migrate
         env:
           - name: POSTGRES_HOST
