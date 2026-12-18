@@ -31,6 +31,18 @@ under `cmd/migrate/migrations/` and rebuild the migration image to embed them.
 For subsequent Kubernetes releases, use a fresh image tag and recreate the
 completed migration Job to run the new migrations.
 
+## Pull images from GitHub Container Registry
+
+Every push to `main` triggers the [image workflow](../.github/workflows/request-counter-build.yml), including documentation changes. After both jobs succeed, check out the corresponding commit and pull the two images using its full SHA. Private packages require a Docker login to `ghcr.io` with package read access.
+
+```sh
+sha=$(git rev-parse HEAD)
+docker pull "ghcr.io/mitrakumar/request-counter:$sha"
+docker pull "ghcr.io/mitrakumar/request-counter-migrations:$sha"
+```
+
+The workflow publishes images only. The Kubernetes manifests still reference the local `1.0` tags.
+
 ## Record a request
 
 ```sh
