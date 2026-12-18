@@ -1,0 +1,23 @@
+- op: add
+  path: /spec/template/spec/initContainers
+  value:
+    - name: wait-for-postgres
+      image: postgres:17
+      env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_USER
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_DB
+      command:
+        - sh
+        - -c
+        - |
+          until pg_isready -h postgres -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -t 3; do
+            sleep 2
+          done

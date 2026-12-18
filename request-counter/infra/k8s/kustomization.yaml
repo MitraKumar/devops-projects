@@ -5,3 +5,13 @@ resources:
   - postgres.yml
   - migration.yml
   - application.yml
+
+patches:
+  - path: wait-for-postgres.yaml
+    target:
+      kind: Deployment
+      name: requests-counter
+  - path: wait-for-postgres.yaml
+    target:
+      kind: Job
+      name: postgres-migrate
