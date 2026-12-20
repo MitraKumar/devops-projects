@@ -15,6 +15,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 
 FROM builder AS build-server
 COPY cmd/server ./cmd/server
+COPY internal ./internal
 RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
 
