@@ -3,6 +3,9 @@ name: Build and publish Request Counter images
 on:
   push:
     branches: [main]
+    paths:
+      - 'request-counter/**'
+      - '.github/workflows/request-counter-build.yml'
 
 permissions:
   contents: read
