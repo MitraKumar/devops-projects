@@ -17,44 +17,35 @@ Distributed voting application to cast/view voting results.
     - NextJS
 - worker: It will fetch events from queue and add it to postgres db
 
+# Run locally
+
+From `voting-application`, start the dependencies and apply the migration.
+
+```sh
+docker compose up -d --wait
+go run ./apps/api/cmd/migrate
+go run ./apps/api/cmd/server
+```
+
+In another terminal, run `go run ./apps/worker`. The defaults match Compose. Set `DATABASE_URL`, `RABBITMQ_URL` and `VOTE_QUEUE` to override them.
+
 # API Design
 
-- POST /api/polls
-Creates poll
-Request
-{
-    question: "King / Doomsday?"
-    option: {
-        a: Doomsday
-        b: King
-    }
-}
-Response
-{
-    "status": 201
-}
+Use the returned `poll_id` in place of `1` below. Each poll needs a question and at least two options.
 
-- POST /api/polls/{poll_id}
-Cast vote to a poll
-Request
-{
-    option: "a"
-}
-Response
-{
-    "status": 202
-}
+```sh
+url=http://localhost:8080/api/v1/polls
+curl "$url" -H 'Content-Type: application/json' -d '{"question":"King or Doomsday?","option":{"a":"Doomsday","b":"King"}}'
+# {"poll_id":1,"status":201}
 
-- GET  /api/polls/{poll_id} - Get Vote Result
-Response
-{
-    "votes": {
-        "a": 21
-        "b": 34
-    }
-}
+curl "$url/1" -H 'Content-Type: application/json' -d '{"option":"a"}'
+# {"status":202}
 
+curl "$url/1"
+# {"option":{"a":"Doomsday","b":"King"},"poll_id":1,"question":"King or Doomsday?","votes":{"a":1,"b":0}}
+```
 
+A 202 response means RabbitMQ confirmed the vote. Results update once the worker stores it. PostgreSQL counts each queue event once, even after redelivery. Each new HTTP submission counts as a separate vote.
 
 # UI Navigation
 

@@ -1,0 +1,29 @@
+POST http://localhost:8080/api/v1/polls
+
+{
+    "question": "Tea/Coffe?",
+    "option": {
+        "a": "Tea",
+        "b": "Coffe"
+    }
+}
+
+####
+
+POST http://localhost:8080/api/v1/polls/1
+
+{
+    "option": "a"
+}
+
+###
+
+POST http://localhost:8080/api/v1/polls/1
+
+{
+    "option": "b"
+}
+
+###
+
+GET http://localhost:8080/api/v1/polls/1
