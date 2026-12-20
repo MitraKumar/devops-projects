@@ -23,11 +23,13 @@ From `voting-application`, start the dependencies and apply the migration.
 
 ```sh
 docker compose up -d --wait
-go run ./apps/api/cmd/migrate
-go run ./apps/api/cmd/server
+go -C apps/api run ./cmd/migrate
+go -C apps/api run ./cmd/server
 ```
 
-In another terminal, run `go run ./apps/worker`. The defaults match Compose. Set `DATABASE_URL`, `RABBITMQ_URL` and `VOTE_QUEUE` to override them.
+In another terminal, run `go -C apps/worker run .`. The defaults match Compose. Set `DATABASE_URL`, `RABBITMQ_URL` and `VOTE_QUEUE` to override them.
+
+Run `npm ci --prefix apps/web` and `npm run dev --prefix apps/web` from `voting-application`. Open http://localhost:3000 and select or create a poll. The Next.js server uses `API_URL` (default `http://localhost:8080`).
 
 # API Design
 
@@ -35,6 +37,7 @@ Use the returned `poll_id` in place of `1` below. Each poll needs a question and
 
 ```sh
 url=http://localhost:8080/api/v1/polls
+curl "$url" # List polls, newest first
 curl "$url" -H 'Content-Type: application/json' -d '{"question":"King or Doomsday?","option":{"a":"Doomsday","b":"King"}}'
 # {"poll_id":1,"status":201}
 
@@ -47,7 +50,7 @@ curl "$url/1"
 
 A 202 response means RabbitMQ confirmed the vote. Results update once the worker stores it. PostgreSQL counts each queue event once, even after redelivery. Each new HTTP submission counts as a separate vote.
 
-# UI Navigation
+# UI navigation
 
 - /               -> List of Polls
 - /poll           -> Creates a Poll
