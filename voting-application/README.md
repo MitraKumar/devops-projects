@@ -31,6 +31,19 @@ In another terminal, run `go -C apps/worker run .`. The defaults match Compose. 
 
 Run `npm ci --prefix apps/web` and `npm run dev --prefix apps/web` from `voting-application`. Open http://localhost:3000 and select or create a poll. The Next.js server uses `API_URL` (default `http://localhost:8080`).
 
+# Docker images
+
+Run these builds from `voting-application`. Each service directory is its own build context.
+
+```sh
+docker build --target migrations -t voting-migrations:1.0 apps/api
+docker build -t voting-api:1.0 apps/api
+docker build -t voting-worker:1.0 apps/worker
+docker build -t voting-web:1.0 apps/web
+```
+
+Run the migration image once before starting the API and worker. Set `DATABASE_URL` for all three and `RABBITMQ_URL` for the API and worker. On a shared Docker network, use the database and broker service names as hosts. Set `API_URL=http://api:8080` on the web container when the API is named `api`. Publish port 3000 for the browser.
+
 # API Design
 
 Use the returned `poll_id` in place of `1` below. Each poll needs a question and at least two options.
