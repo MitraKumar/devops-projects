@@ -1,0 +1,57 @@
+name: Build and publish Voting Application images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'voting-application/**'
+      - '.github/workflows/voting-application-build.yml'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build and publish ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - service: api
+            target: server
+            image: voting-api
+          - service: api
+            target: migrations
+            image: voting-migrations
+          - service: worker
+            target: worker
+            image: voting-worker
+          - service: web
+            target: web
+            image: voting-web
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        working-directory: voting-application/apps/${{ matrix.service }}
+        env:
+          IMAGE_NAME: ${{ matrix.image }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${IMAGE_NAME}:${GITHUB_SHA}"
+          docker build --target "$TARGET" --tag "$image" .
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+
+      - name: Sign in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish image
+        run: docker push "$IMAGE"
