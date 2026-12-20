@@ -13,5 +13,5 @@ migrate: build-migrate
 	@./out/migrate
 
 images:
-	docker build --target migrations -t request-counter-migrations:1.0 .
-	docker build --target server -t request-counter:1.0 .
+	docker build --target migrations -t voting-migrations:1.0 .
+	docker build --target server -t voting-api:1.0 .
