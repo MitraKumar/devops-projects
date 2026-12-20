@@ -22,6 +22,7 @@ type api struct {
 func routes(db database, publish func(context.Context, int64) error) http.Handler {
 	a := api{db, publish}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/polls", a.list)
 	mux.HandleFunc("POST /api/v1/polls", a.create)
 	mux.HandleFunc("POST /api/v1/polls/{poll_id}", a.vote)
 	mux.HandleFunc("GET /api/v1/polls/{poll_id}", a.results)
@@ -147,4 +148,17 @@ func (a api) results(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	respond(w, 200, map[string]any{"poll_id": id, "question": question, "option": options, "votes": votes})
+}
+
+func (a api) list(w http.ResponseWriter, r *http.Request) {
+	var polls json.RawMessage
+	err := a.db.QueryRow(r.Context(), `
+ SELECT COALESCE(json_agg(json_build_object(
+   'poll_id', id, 'question', question
+ ) ORDER BY id DESC), '[]'::json) FROM polls`).Scan(&polls)
+	if err != nil {
+		dbError(w, err)
+		return
+	}
+	respond(w, http.StatusOK, polls)
 }
